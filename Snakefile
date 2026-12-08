@@ -136,7 +136,7 @@ rule getAncestralGenome:
     output:
         config["result_folder"] + "/{ref}_ancestralGenome.fasta"
     shell:
-        "./bin/makeAncestral.bin +v {input.vcf} +b {input.bed} +i {input.fa} +o {output}"
+        "./bin/makeAncestral.bin +v {input.vcf} +b {input.bed} +i {input.fa} +o {output} +c"
 
 rule getAncestralGenomeRef:
     input:
@@ -146,7 +146,7 @@ rule getAncestralGenomeRef:
     output:
         config["result_folder"] + "/" + config["speciesA"] + "_ancestralGenome.fasta"
     shell:
-        "./bin/makeAncestral.bin +v {input.vcf} +b {input.bed} +i {input.fa} +o {output}"
+        "./bin/makeAncestral.bin +v {input.vcf} +b {input.bed} +i {input.fa} +o {output} +c"
 
 rule getInt:
     wildcard_constraints:
