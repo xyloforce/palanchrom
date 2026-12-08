@@ -1,7 +1,7 @@
 import datetime
 configfile: "config.yaml"
 wildcard_constraints:
-    species = "\w+"
+    species = "\\w+"
 
 rule all:
     input:

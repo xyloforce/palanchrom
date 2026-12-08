@@ -18,15 +18,24 @@ int main(int argc, char* argv[]) {
         std::cout << "\t+b bed filename\n";
         std::cout << "\t+i input fasta\n";
         std::cout << "\t+o output fasta\n";
+        std::cout << "Optionnal :\n";
+        std::cout << "\t+c ignore anything after the sequence id\n";
         throw std::out_of_range("Missing arguments");
+    }
+
+    id_format format(standard);
+    try {
+        args.at('c');
+        format = standard_shorten;
+    } catch(std::out_of_range) {
+        format = standard_shorten;
     }
 
     std::cout << "Loading files" << std::endl;
 
     vcf_file mutations(vcf_filename, read);
     bed_file intervals(bed_filename, read);
-    fasta_file input_fasta(fasta_input_filename, read, standard);
-    // , output_fasta(fasta_output_filename, write, standard)
+    fasta_file input_fasta(fasta_input_filename, read, format);
 
     intervals.readWholeFile(); // load the entries
     input_fasta.readWholeFile();
