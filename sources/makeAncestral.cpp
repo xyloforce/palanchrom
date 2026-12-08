@@ -1,6 +1,7 @@
+#include <iostream>
 #include "vcf_tools.hpp"
 #include "bed_tools.hpp"
-#include "fasta_tools.cpp"
+#include "fasta_tools.hpp"
 #include "tools.hpp"
 
 int main(int argc, char* argv[]) {
